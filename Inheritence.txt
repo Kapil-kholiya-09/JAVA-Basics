@@ -1,0 +1,133 @@
+                                                                                                -- Inheritence --
+
+Inheritence allows a class to acquire properties and behaviors from another class.
+
+There are 5 types of Inheritence in JAVA:-
+
+- Single
+- Multilevel
+- Hierarchical
+- Multiple
+- Hybrid
+
+----------------------------------------------------------------------------------------------------
+                                            -- Single Inheritence --
+//Super class
+class Vehicle {
+    Vehicle() {
+        System.out.println("This is a Vehicle");
+    }
+}
+
+// Subclass
+class Car extends Vehicle {
+    Car() {
+        System.out.println("This Vehicle is Car");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        // Creating object of subclass invokes base class constructor
+        Car obj = new Car();
+    }
+}
+----------------------------------------------------------------------------------------------------
+                                        -- Multilevel Inheritence --
+
+class Vehicle {
+    Vehicle() {
+        System.out.println("This is a Vehicle");
+    }
+}
+class FourWheeler extends Vehicle {
+    FourWheeler() {
+        System.out.println("4 Wheeler Vehicles");
+    }
+}
+class Car extends FourWheeler {
+    Car() {
+        System.out.println("This 4 Wheeler Vehicle is a Car");
+    }
+}
+public class Geeks {
+    public static void main(String[] args) {
+        Car obj = new Car(); // Triggers all constructors in order
+    }
+}
+
+----------------------------------------------------------------------------------------------------
+                                        -- Hierarchical Inheritence --
+
+class Vehicle {
+    Vehicle() {
+        System.out.println("This is a Vehicle");
+    }
+}
+
+class Car extends Vehicle {
+    Car() {
+        System.out.println("This Vehicle is Car");
+    }
+}
+
+class Bus extends Vehicle {
+    Bus() {
+        System.out.println("This Vehicle is Bus");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Car obj1 = new Car();
+        Bus obj2 = new Bus();
+    }
+}
+-----------------------------------------------------------------------------------------------------
+                                        -- Multiple Inheritence --
+
+interface LandVehicle {
+    default void landInfo() {
+        System.out.println("This is a LandVehicle");
+    }
+}
+interface WaterVehicle {
+    default void waterInfo() {
+        System.out.println("This is a WaterVehicle");
+    }
+}
+// Subclass implementing both interfaces
+class AmphibiousVehicle implements LandVehicle, WaterVehicle {
+    AmphibiousVehicle() {
+        System.out.println("This is an AmphibiousVehicle");
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        AmphibiousVehicle obj = new AmphibiousVehicle();
+        obj.waterInfo();
+        obj.landInfo();
+    }
+}
+
+-----------------------------------------------------------------------------------------------------
+                                        -- Hybrid Inheritence --
+
+class SolarSystem {
+}
+class Earth extends SolarSystem {
+}
+class Mars extends SolarSystem {
+}
+public class Moon extends Earth {
+    public static void main(String args[])
+    {
+        SolarSystem s = new SolarSystem();
+        Earth e = new Earth();
+        Mars m = new Mars();
+
+        System.out.println(s instanceof SolarSystem);
+        System.out.println(e instanceof Earth);
+        System.out.println(m instanceof SolarSystem);
+    }
+}

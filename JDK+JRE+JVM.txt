@@ -1,0 +1,60 @@
+✅1. JVM is the engine that runs Java bytecode.
+
+👉 Main Work:
+
+Converts compiled Java code (bytecode) into machine code
+
+Manages memory (Garbage Collection)
+
+Provides platform independence (Write once, run anywhere)
+
+👉 Important Point:
+JVM does NOT create Java programs — it only runs them.
+
+Java Code → Compiled → Bytecode → JVM → Machine Code → Output
+
+------------------------------------------------------------------------
+
+✅ 2. JRE (Java Runtime Environment)
+
+👉 What it is:
+JRE provides everything needed to run Java programs.
+
+👉 JRE = JVM + Libraries + Supporting Files
+
+👉 Main Work:
+
+Contains JVM
+
+Contains built-in Java libraries (like Collections, Math, IO, etc.)
+
+Allows users to run Java applications
+
+👉 Important Point:
+JRE cannot develop Java programs. It only runs them.
+
+------------------------------------------------------------------------
+
+✅ 3. JDK (Java Development Kit)
+
+👉 What it is:
+JDK is the complete toolkit for Java developers.
+
+👉 JDK = JRE + Development Tools
+
+👉 Main Work:
+
+Contains JRE (so it already includes JVM)
+
+Contains tools like:
+
+javac → Compiler --> converts Java source code into bytecode.
+
+java → Program runner
+
+javadoc → Documentation generator
+
+jar → Packaging tool
+
+👉 Important Point:
+If you want to create Java applications, you install JDK.

@@ -1,0 +1,111 @@
+                                                                                                -- Polymorphism --
+
+Polymorphism means "many forms".
+
+👉 In Java, polymorphism allows one method or object to behave differently in different situations.
+
+
+Java supports two main types of Polymorphism:
+
+1. Compile-Time Polymorphism (Method Overloading)
+
+2. Run-Time Polymorphism (Method Overriding)
+
+------------------------------------------------------------------------------------------------------------
+✅ 1. Compile-Time Polymorphism (Method Overloading):-
+
+Same method name but:
+
+- Different parameters
+
+- Different number/type of arguments
+
+👉 Compiler decides which method to call.
+
+                                            -- Example --
+
+class MathOperation {
+
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        MathOperation m = new MathOperation();
+
+        System.out.println(m.add(2, 3));
+        System.out.println(m.add(2, 3, 4));
+    }
+}
+------------------------------------------------------------------------------------------------------------
+✅ 2. Run-Time Polymorphism (Method Overriding):-
+
+When child class provides different implementation of parent class method.
+
+👉 Decision happens at runtime.
+
+                                            -- Example --
+
+class Animal {
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal a = new Dog();  // Dynamic Method Dispatch
+        a.sound();
+    }
+}
+
+🔥 Key Points:-
+
+✔ Requires inheritance
+✔ Same method name and parameters
+✔ Uses dynamic method dispatch
+✔ Happens at runtime
+
+-----------------------------------------------------------------------------------------------------------
+-- Dynamic Method Dispatch --
+
+Animal a = new Dog();
+
+👉 Reference type = Animal
+👉 Object type = Dog
+
+Java calls method of object type at runtime.
+
+-----------------------------------------------------------------------------------------------------------
+⭐ Difference Between Overloading and Overriding:-
+
+| Feature     | Overloading  | Overriding         |
+| ----------- | ------------ | ------------------ |
+| Time        | Compile Time | Run Time           |
+| Parameters  | Must differ  | Must be same       |
+| Inheritance | Not required | Required           |
+| Method Name | Same         | Same               |
+| Return Type | Can differ   | Must be compatible |
+
+-----------------------------------------------------------------------------------------------------------
+🔥 Advantages of Polymorphism:-
+
+✔ Code reusability
+✔ Flexibility
+✔ Improves scalability
+✔ Supports dynamic binding
+✔ Makes program easier to maintain
+
+

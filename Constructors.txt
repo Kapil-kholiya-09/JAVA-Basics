@@ -1,0 +1,79 @@
+
+- A constructor in JAVA is a special method that gets called automatically when an object is created.
+- It's main job is to initialize objects (set starting values).
+
+🔹 Basic Rules of Constructors :-
+
+- Constructor name must be same as class name.
+
+- Constructor does not have return type (not even void).
+
+- Constructor is called automatically when object is created.
+
+There are 3 types of Constructors in JAVA :-
+
+1. Default Constructor
+2. Parameterized Constructor
+3. Copy Constructor
+
+----------------------------------------------------------------------------
+- Example of Default Constructor:-
+
+class Student {
+
+    Student() {
+        System.out.println("Constructor called");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+    }
+}
+----------------------------------------------------------------------------
+- Example of Parameterized Constructor:-
+
+class Student {
+    String name;
+    int age;
+
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void display() {
+        System.out.println(name + " " + age);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student("Kapil", 21);
+        s1.display();
+    }
+}
+--------------------------------------------------------------------------
+- Example of Copy Constructor:-
+
+class Student {
+    String name;
+
+    Student(String name) {
+        this.name = name;
+    }
+
+    Student(Student s) {
+        this.name = s.name;
+    }
+}
+--------------------------------------------------------------------------
+
+⭐ Important Interview Points
+
+✔ Constructor cannot be abstract, static, or final.
+✔ Constructor can be overloaded.
+✔ If you create any constructor, Java will NOT create default constructor automatically.
+✔ Constructors can call another constructor using this().
+

@@ -1,0 +1,100 @@
+
+- Abstraction in Java is the process of hiding internal implementation details and showing only essential functionality to the user.
+- It focuses on what an object does rather than how it does it.
+
+Java provides two ways to implement abstraction, which are listed below:
+
+- Abstract Classes (Partial Abstraction)
+- Interface (100% Abstraction) // Also allows multiple Inheritence.
+
+----------------------------------------------------------------------------------------------------------------------
+                                    -- Example of Abstract CLass --
+abstract class TV{
+
+    abstract void turnOn();
+    abstract void turnOff();
+}
+
+// Concrete class implementing the abstract methods
+class TVRemote extends TV{
+
+    @Override
+    void turnOn(){
+
+        System.out.println("TV is turned ON.");
+    }
+
+    @Override
+    void turnOff(){
+
+        System.out.println("TV is turned OFF.");
+    }
+}
+
+// Main class to demonstrate abstraction
+public class Geeks{
+
+    public static void main(String[] args){
+
+        TV remote = new TVRemote();
+        remote.turnOn();
+        remote.turnOff();
+    }
+}
+
+---------------------------------------------------------------------------------------------------------------
+                            -- More Complex Example of Abstract Class --
+
+abstract class Shape{
+    String color;
+
+    // these are abstract methods
+    abstract double area();
+    public abstract String toString(); // toString() is a method from the Object class in Java. It is used to return a string representation of an object.
+
+    // abstract class can have the constructor
+    public Shape(String color){
+
+        System.out.println("Shape constructor called");
+        this.color = color;
+    }
+
+    // this is a concrete method
+    public String getColor(){
+
+        return color;
+
+    }
+}
+class Circle extends Shape{
+
+    double radius;
+
+    public Circle(String color, double radius){
+
+        // calling Shape constructor
+        super(color);
+        System.out.println("Circle constructor called");
+        this.radius = radius;
+    }
+
+    @Override double area(){
+
+        return Math.PI * Math.pow(radius, 2);
+    }
+
+    @Override public String toString(){ // We override toString() to print meaningful information about object.
+
+        return "Circle color is " + super.getColor()
+            + "and area is : " + area();
+    }
+}
+
+public class Test {
+    public static void main(String[] args)
+    {
+        Shape s1 = new Circle("Red", 2.2);
+
+        System.out.println(s1.toString()); // 👉 Whenever you print an object, Java automatically calls toString(). So System.out.println(s1); also does the same thing.
+    }
+}

@@ -1,0 +1,44 @@
+
+                                                                                                -- Encapsulation --
+
+
+👉 Encapsulation is the process of binding data and methods together in a class while restricting direct access to data using private variables and public getter/setter methods.
+
+Encapsulation = Data Hiding + Controlled Access
+
+You hide class variables and allow access only through public methods.
+
+🔹 How Encapsulation is Achieved in Java ?
+
+You achieve encapsulation by:-
+
+- Declaring variables as private.
+
+- Providing public getter and setter methods.
+
+-------------------------------------------------------------------------------------------------
+                                        -- Example of Encapsulation --
+
+class Student {
+    private int age;   // Data hidden
+
+    // Getter method
+    public int getAge() {
+        return age;
+    }
+
+    // Setter method
+    public void setAge(int age) {
+        if(age > 0) {        // Validation
+            this.age = age;
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s = new Student();
+        s.setAge(20);
+        System.out.println(s.getAge());
+    }
+}

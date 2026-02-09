@@ -1,0 +1,93 @@
+                                                                                -- Difference Between static and final in Java --
+
+1. static Keyword:-
+
+- static means the member belongs to the class rather than objects.
+
+👉 Only one copy of static variable/method exists, shared by all objects.
+
+--------------------------------------------------------------------------------------------
+-- Static variable Example --
+
+class Student {
+    static String college = "ABC College";
+    String name;
+}
+
+Here:
+
+- college is common for all students.
+
+- Only one memory location is created.
+--------------------------------------------------------------------------------------------
+-- Static Method Example --
+
+class Test {
+    static void show() {
+        System.out.println("Static method");
+    }
+}
+--------------------------------------------------------------------------------------------
+
+2. final Keyword:-
+
+final means cannot be changed or modified.
+
+It can be used with:
+
+- Variables
+
+- Methods
+
+- Classes
+-------------------------------------------------------------------------------------------
+-- Final Variable Example --
+
+final int x = 10;
+x = 20;   // ❌ Error
+
+👉 Value cannot be changed.
+-------------------------------------------------------------------------------------------
+-- Final Method Example --
+
+class Parent {
+    final void show() {
+        System.out.println("Final method");
+    }
+}
+
+👉 Child class cannot override this method.
+-------------------------------------------------------------------------------------------
+-- Final Class Example --
+
+final class Parent {}
+
+👉 No class can inherit this class.
+
+-------------------------------------------------------------------------------------------
+
+⭐ Main Differences Between static and final:-
+
+| Feature   | `static`                | `final`              |
+| --------- | ----------------------- | -------------------- |
+| Purpose   | Belongs to class        | Prevent modification |
+| Memory    | Shared copy             | Fixed value          |
+| Variables | Common for all objects  | Cannot be changed    |
+| Methods   | Called using class name | Cannot be overridden |
+| Classes   | Not applicable          | Cannot be inherited  |
+
+------------------------------------------------------------------------------------------
+
+⚠️ Common Interview Questions:-
+
+✔ Can static variable be final?
+
+👉 Yes (Used for constants)
+
+✔ Can static method be overridden?
+
+👉 No (It can only be hidden)
+
+✔ Can final variable be static?
+
+👉 Yes (Very common practice)
